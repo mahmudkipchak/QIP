@@ -1,0 +1,9 @@
+QIP is an AI orchestration platform.
+
+QIP combines OpenAI, Claude, Gemini and Ollama.
+
+Conversation Memory stores dialogue history.
+
+Knowledge Engine indexes documents using embeddings and FAISS.
+
+ExecutionPlan controls providers, tools and workflow.

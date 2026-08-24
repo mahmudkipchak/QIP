@@ -1,0 +1,1943 @@
+
+================================================================================
+FILE: backend\app\agents\__init__.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.agent_manager import agent_manager
+  from backend.app.agents.base_agent import BaseAgent
+  from backend.app.agents.coding_agent import coding_agent
+  from backend.app.agents.knowledge_agent import knowledge_agent
+  from backend.app.agents.memory_agent import memory_agent
+  from backend.app.agents.planner_agent import planner_agent
+  from backend.app.agents.register import register_agents
+  from backend.app.agents.research_agent import research_agent
+
+================================================================================
+FILE: backend\app\agents\agent_manager.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.base_agent import BaseAgent
+CLASSES:
+  AgentManager
+FUNCTIONS:
+  __init__
+  clear
+  exists
+  get
+  handle
+  list
+  register
+  select
+  unregister
+
+================================================================================
+FILE: backend\app\agents\agent_pipeline.py
+================================================================================
+CLASSES:
+  AgentPipeline
+FUNCTIONS:
+  run
+
+================================================================================
+FILE: backend\app\agents\base_agent.py
+================================================================================
+IMPORTS:
+  from abc import ABC, abstractmethod
+  from typing import Any
+CLASSES:
+  BaseAgent
+FUNCTIONS:
+  can_handle
+  description
+  execute
+  finalize
+  handle
+  name
+  prepare
+  process
+
+================================================================================
+FILE: backend\app\agents\coding_agent.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.base_agent import BaseAgent
+  from typing import Any
+CLASSES:
+  CodingAgent
+FUNCTIONS:
+  can_handle
+  description
+  execute
+  finalize
+  name
+  prepare
+  process
+
+================================================================================
+FILE: backend\app\agents\knowledge_agent.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.base_agent import BaseAgent
+  from typing import Any
+CLASSES:
+  KnowledgeAgent
+FUNCTIONS:
+  can_handle
+  description
+  execute
+  name
+
+================================================================================
+FILE: backend\app\agents\memory_agent.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.base_agent import BaseAgent
+  from typing import Any
+CLASSES:
+  MemoryAgent
+FUNCTIONS:
+  can_handle
+  description
+  execute
+  name
+
+================================================================================
+FILE: backend\app\agents\planner_agent.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.base_agent import BaseAgent
+  from typing import Any
+CLASSES:
+  PlannerAgent
+FUNCTIONS:
+  can_handle
+  description
+  execute
+  name
+
+================================================================================
+FILE: backend\app\agents\register.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.agent_manager import agent_manager
+  from backend.app.agents.coding_agent import coding_agent
+  from backend.app.agents.knowledge_agent import knowledge_agent
+  from backend.app.agents.memory_agent import memory_agent
+  from backend.app.agents.planner_agent import planner_agent
+  from backend.app.agents.research_agent import research_agent
+FUNCTIONS:
+  register_agents
+
+FILE: backend\app\agents\research_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\api\__init__.py
+================================================================================
+
+FILE: backend\app\api\chat_api.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\api\health_api.py
+================================================================================
+IMPORTS:
+  from backend.app.core.config import settings
+  from backend.app.core.kernel import kernel
+  from fastapi import APIRouter
+FUNCTIONS:
+  health
+
+================================================================================
+FILE: backend\app\api\knowledge_api.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.document_loader import document_loader
+  from backend.app.knowledge.knowledge_engine import knowledge_engine
+  from fastapi import APIRouter
+FUNCTIONS:
+  detect_document
+  read_document
+  supported_formats
+
+================================================================================
+FILE: backend\app\api\memory_api.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.memory_engine import memory
+  from fastapi import APIRouter
+FUNCTIONS:
+  recall
+  remember
+
+FILE: backend\app\core\config.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\core\kernel.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.register import register_agents
+  from backend.app.providers.register import register_providers
+  from backend.app.tools.register import register_tools
+CLASSES:
+  Kernel
+FUNCTIONS:
+  __init__
+  info
+  start
+  stop
+
+================================================================================
+FILE: backend\app\core\registry.py
+================================================================================
+CLASSES:
+  Registry
+FUNCTIONS:
+  __init__
+  get
+  list
+  register
+
+================================================================================
+FILE: backend\app\events\event.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  Event
+
+================================================================================
+FILE: backend\app\events\event_bus.py
+================================================================================
+IMPORTS:
+  from backend.app.events.event import Event
+  from collections import defaultdict
+CLASSES:
+  EventBus
+FUNCTIONS:
+  __init__
+  publish
+  subscribe
+
+================================================================================
+FILE: backend\app\intelligence\__init__.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.intelligence_core import IntelligenceCore, intelligence
+
+FILE: backend\app\intelligence\autonomous_audit.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_budget.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_controller.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_loop.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_runner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_supervisor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_task.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_task_producer.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_task_queue.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\autonomous_task_validator.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\intelligence\execution_plan.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.provider_request import ProviderRequest
+  from dataclasses import dataclass, field
+CLASSES:
+  ExecutionPlan
+
+FILE: backend\app\intelligence\intelligence_core.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\intelligence\intelligence_result.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+CLASSES:
+  IntelligenceResult
+
+FILE: backend\app\intelligence\knowledge_selector.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\patch_planner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\provider_selector.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\intelligence\repair_experience_retriever.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\intelligence\request_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.provider_request import ProviderRequest
+CLASSES:
+  RequestBuilder
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\intelligence\rule_engine.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+CLASSES:
+  RuleEngine
+FUNCTIONS:
+  apply
+
+FILE: backend\app\intelligence\self_improvement_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\intelligence\system_prompt.py
+================================================================================
+CLASSES:
+  SystemPrompt
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\intelligence\tool_call.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  ToolCall
+
+================================================================================
+FILE: backend\app\intelligence\tool_call_planner.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+  from backend.app.intelligence.tool_call import ToolCall
+  from backend.app.tools.tool_planner import tool_planner
+CLASSES:
+  ToolCallPlanner
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\intelligence\tool_selector.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+CLASSES:
+  ToolSelector
+FUNCTIONS:
+  select
+
+================================================================================
+FILE: backend\app\knowledge\__init__.py
+================================================================================
+
+================================================================================
+FILE: backend\app\knowledge\chunker.py
+================================================================================
+CLASSES:
+  TextChunker
+FUNCTIONS:
+  split
+
+================================================================================
+FILE: backend\app\knowledge\cleaner.py
+================================================================================
+IMPORTS:
+  import re
+CLASSES:
+  TextCleaner
+FUNCTIONS:
+  clean
+
+================================================================================
+FILE: backend\app\knowledge\context_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.search import semantic_search
+CLASSES:
+  ContextBuilder
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\knowledge\document_loader.py
+================================================================================
+IMPORTS:
+  from pathlib import Path
+CLASSES:
+  DocumentLoader
+FUNCTIONS:
+  detect_type
+  is_supported
+  load
+
+================================================================================
+FILE: backend\app\knowledge\docx_reader.py
+================================================================================
+IMPORTS:
+  from docx import Document
+CLASSES:
+  DOCXReader
+FUNCTIONS:
+  read
+
+================================================================================
+FILE: backend\app\knowledge\embedding.py
+================================================================================
+IMPORTS:
+  from sentence_transformers import SentenceTransformer
+CLASSES:
+  EmbeddingEngine
+FUNCTIONS:
+  __init__
+  encode
+  encode_many
+
+================================================================================
+FILE: backend\app\knowledge\html_reader.py
+================================================================================
+IMPORTS:
+  from bs4 import BeautifulSoup
+CLASSES:
+  HTMLReader
+FUNCTIONS:
+  read
+
+================================================================================
+FILE: backend\app\knowledge\ingestion_pipeline.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.chunker import text_chunker
+  from backend.app.knowledge.cleaner import text_cleaner
+  from backend.app.knowledge.embedding import embedding_engine
+  from backend.app.knowledge.knowledge_engine import knowledge_engine
+  from backend.app.knowledge.metadata import metadata_extractor
+  from backend.app.knowledge.vector_store import vector_store
+CLASSES:
+  IngestionPipeline
+FUNCTIONS:
+  ingest
+
+================================================================================
+FILE: backend\app\knowledge\knowledge_engine.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.document_loader import document_loader
+  from backend.app.knowledge.docx_reader import docx_reader
+  from backend.app.knowledge.html_reader import html_reader
+  from backend.app.knowledge.pdf_reader import pdf_reader
+  from backend.app.knowledge.txt_reader import txt_reader
+  from backend.app.knowledge.xlsx_reader import xlsx_reader
+CLASSES:
+  KnowledgeEngine
+FUNCTIONS:
+  load
+
+================================================================================
+FILE: backend\app\knowledge\knowledge_service.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.context_builder import context_builder
+CLASSES:
+  KnowledgeService
+FUNCTIONS:
+  get_context
+
+================================================================================
+FILE: backend\app\knowledge\metadata.py
+================================================================================
+IMPORTS:
+  from datetime import datetime
+  from pathlib import Path
+CLASSES:
+  MetadataExtractor
+FUNCTIONS:
+  extract
+
+================================================================================
+FILE: backend\app\knowledge\pdf_reader.py
+================================================================================
+IMPORTS:
+  import fitz
+CLASSES:
+  PDFReader
+FUNCTIONS:
+  read
+
+================================================================================
+FILE: backend\app\knowledge\search.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.embedding import embedding_engine
+  from backend.app.knowledge.vector_store import vector_store
+CLASSES:
+  SemanticSearch
+FUNCTIONS:
+  search
+
+================================================================================
+FILE: backend\app\knowledge\search_config.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass
+  from math import inf
+CLASSES:
+  SearchConfig
+
+================================================================================
+FILE: backend\app\knowledge\txt_reader.py
+================================================================================
+CLASSES:
+  TXTReader
+FUNCTIONS:
+  read
+
+================================================================================
+FILE: backend\app\knowledge\vector_store.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.search_config import search_config
+  from pathlib import Path
+  import faiss
+  import numpy
+  import pickle
+CLASSES:
+  VectorStore
+FUNCTIONS:
+  __init__
+  add
+  clear
+  count
+  save
+  search
+
+================================================================================
+FILE: backend\app\knowledge\web_loader.py
+================================================================================
+
+================================================================================
+FILE: backend\app\knowledge\xlsx_reader.py
+================================================================================
+IMPORTS:
+  from openpyxl import load_workbook
+CLASSES:
+  XLSXReader
+FUNCTIONS:
+  read
+
+================================================================================
+FILE: backend\app\memory\base_memory.py
+================================================================================
+IMPORTS:
+  from abc import ABC, abstractmethod
+  from typing import Any
+CLASSES:
+  BaseMemory
+FUNCTIONS:
+  clear
+  delete
+  load
+  name
+  save
+
+================================================================================
+FILE: backend\app\memory\conversation_memory.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.base_memory import BaseMemory
+  from typing import Any
+CLASSES:
+  ConversationMemory
+FUNCTIONS:
+  __init__
+  clear
+  delete
+  load
+  name
+  save
+
+================================================================================
+FILE: backend\app\memory\database.py
+================================================================================
+IMPORTS:
+  from sqlalchemy import create_engine
+  from sqlalchemy.orm import declarative_base, sessionmaker
+
+FILE: backend\app\memory\experience_memory.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\memory\long_term.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.base_memory import BaseMemory
+  from typing import Any
+CLASSES:
+  LongTermMemory
+FUNCTIONS:
+  __init__
+  clear
+  delete
+  load
+  name
+  save
+
+================================================================================
+FILE: backend\app\memory\memory_engine.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.database import SessionLocal
+  from backend.app.memory.memory_manager import memory_manager
+  from backend.app.models.memory_model import MemoryRecord
+  from sqlalchemy.orm import Session
+CLASSES:
+  MemoryEngine
+FUNCTIONS:
+  add_message
+  get_messages
+  recall
+  remember
+
+================================================================================
+FILE: backend\app\memory\memory_manager.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.conversation_memory import conversation_memory
+  from backend.app.memory.long_term import long_term_memory
+  from backend.app.memory.semantic_memory import semantic_memory
+  from backend.app.memory.short_term import short_term_memory
+CLASSES:
+  MemoryManager
+FUNCTIONS:
+  __init__
+  add_message
+  get_messages
+  load_long
+  load_semantic
+  load_short
+  save_long
+  save_semantic
+  save_short
+
+================================================================================
+FILE: backend\app\memory\register.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.memory_manager import memory_manager
+FUNCTIONS:
+  register_memory
+
+================================================================================
+FILE: backend\app\memory\semantic_memory.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.base_memory import BaseMemory
+  from typing import Any
+CLASSES:
+  SemanticMemory
+FUNCTIONS:
+  __init__
+  clear
+  delete
+  load
+  name
+  save
+
+================================================================================
+FILE: backend\app\memory\short_term.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.base_memory import BaseMemory
+  from typing import Any
+CLASSES:
+  ShortTermMemory
+FUNCTIONS:
+  __init__
+  clear
+  delete
+  load
+  name
+  save
+
+================================================================================
+FILE: backend\app\models\memory_model.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.database import Base
+  from sqlalchemy import Column, Integer, String, Text
+CLASSES:
+  MemoryRecord
+
+FILE: backend\app\models\repair_experience_model.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\orchestrator\context_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.orchestrator.execution_context import ExecutionContext
+CLASSES:
+  ContextBuilder
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\orchestrator\coordinator.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.intelligence_core import intelligence_core
+  from backend.app.orchestrator.execution_report import ExecutionReport
+  from backend.app.orchestrator.executor import executor
+  from backend.app.orchestrator.task import Task
+  from typing import Any
+CLASSES:
+  Coordinator
+FUNCTIONS:
+  execute
+
+================================================================================
+FILE: backend\app\orchestrator\execution_context.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.consensus_result import ConsensusResult
+  from backend.app.providers.provider_request import ProviderRequest
+  from backend.app.providers.provider_response import ProviderResponse
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  ExecutionContext
+
+FILE: backend\app\orchestrator\execution_report.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\orchestrator\executor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\orchestrator\pipeline.py
+================================================================================
+IMPORTS:
+  from backend.app.orchestrator.task import Task
+  from typing import Callable
+CLASSES:
+  Pipeline
+FUNCTIONS:
+  __init__
+  add_step
+  run
+
+================================================================================
+FILE: backend\app\orchestrator\task.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+  from dataclasses import dataclass
+CLASSES:
+  Task
+
+================================================================================
+FILE: backend\app\prompt\prompt_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.system_prompt import system_prompt
+CLASSES:
+  PromptBuilder
+FUNCTIONS:
+  build
+
+FILE: backend\app\providers\ai_judge.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\base_provider.py
+================================================================================
+IMPORTS:
+  from abc import ABC, abstractmethod
+  from backend.app.providers.provider_request import ProviderRequest
+  from backend.app.providers.provider_response import ProviderResponse
+CLASSES:
+  BaseProvider
+FUNCTIONS:
+  available_models
+  chat
+  embedding
+  is_free
+  is_local
+  name
+  priority
+  supports_images
+  supports_tools
+
+FILE: backend\app\providers\claude_provider.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\collected_responses.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.provider_response import ProviderResponse
+  from dataclasses import dataclass
+CLASSES:
+  CollectedResponses
+
+FILE: backend\app\providers\comparison_result.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\confidence_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\consensus_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\consensus_result.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\cross_ai_comparison.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\disagreement_detector.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\evaluation_result.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\evidence\_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\evidence\_result.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\evidence\_verifier.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\gemini_provider.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\health\__init__.py
+================================================================================
+
+FILE: backend\app\providers\health\capability_probe.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\health\operational_state.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\health\provider_cooldown.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\health\provider_health.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\health\recovery_manager.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\judge_result.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass
+CLASSES:
+  JudgeResult
+
+FILE: backend\app\providers\lmstudio_provider.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\multi_provider_executor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\ollama_provider.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\openai_provider.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\performance\__init__.py
+================================================================================
+
+FILE: backend\app\providers\performance\performance_recorder.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\performance\provider_performance_memory.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\providers\provider_manager.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\provider_request.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+CLASSES:
+  ProviderRequest
+
+================================================================================
+FILE: backend\app\providers\provider_response.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass
+CLASSES:
+  ProviderResponse
+
+================================================================================
+FILE: backend\app\providers\register.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.provider_manager import provider_manager
+FUNCTIONS:
+  _safe_register
+  register_providers
+
+================================================================================
+FILE: backend\app\providers\response_collector.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.provider_response import ProviderResponse
+CLASSES:
+  ResponseCollector
+FUNCTIONS:
+  collect
+
+FILE: backend\app\providers\response_evaluator.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\providers\response_verifier.py
+================================================================================
+IMPORTS:
+  from backend.app.providers.consensus_result import ConsensusResult
+CLASSES:
+  ResponseVerifier
+FUNCTIONS:
+  verify
+
+FILE: backend\app\providers\synthesis_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\router\__init__.py
+================================================================================
+IMPORTS:
+  from backend.app.router.ai_router import ai_router
+  from backend.app.router.provider_selector import provider_selector
+  from backend.app.router.request_analyzer import request_analyzer, RequestType
+  from backend.app.router.routing_strategy import routing_strategy
+
+================================================================================
+FILE: backend\app\router\ai_router.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.agent_manager import agent_manager
+  from backend.app.providers.provider_manager import provider_manager
+CLASSES:
+  AIRouter
+FUNCTIONS:
+  route
+
+================================================================================
+FILE: backend\app\router\provider_selector.py
+================================================================================
+IMPORTS:
+  from backend.app.router.request_analyzer import RequestType
+CLASSES:
+  ProviderSelector
+FUNCTIONS:
+  select
+
+================================================================================
+FILE: backend\app\router\request_analyzer.py
+================================================================================
+IMPORTS:
+  from enum import Enum
+CLASSES:
+  RequestAnalyzer
+  RequestType
+FUNCTIONS:
+  analyze
+
+================================================================================
+FILE: backend\app\router\routing_strategy.py
+================================================================================
+IMPORTS:
+  from backend.app.router.provider_selector import provider_selector
+  from backend.app.router.request_analyzer import request_analyzer
+CLASSES:
+  RoutingStrategy
+FUNCTIONS:
+  route
+
+================================================================================
+FILE: backend\app\services\chat_service.py
+================================================================================
+IMPORTS:
+  from backend.app.orchestrator.coordinator import coordinator
+CLASSES:
+  ChatService
+FUNCTIONS:
+  chat
+
+================================================================================
+FILE: backend\app\tools\base_tool.py
+================================================================================
+IMPORTS:
+  from abc import ABC, abstractmethod
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+CLASSES:
+  BaseTool
+FUNCTIONS:
+  execute
+  name
+
+================================================================================
+FILE: backend\app\tools\calculator_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+CLASSES:
+  CalculatorTool
+FUNCTIONS:
+  execute
+  name
+
+FILE: backend\app\tools\coding_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: backend\app\tools\debugger.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\tools\docker_tool.py
+================================================================================
+
+================================================================================
+FILE: backend\app\tools\execution_context.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  ExecutionContext
+
+================================================================================
+FILE: backend\app\tools\file_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+  from pathlib import Path
+CLASSES:
+  FileTool
+FUNCTIONS:
+  execute
+  name
+
+================================================================================
+FILE: backend\app\tools\git_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+  import subprocess
+CLASSES:
+  GitTool
+FUNCTIONS:
+  execute
+  name
+
+FILE: backend\app\tools\patch_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\tools\python_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+  import contextlib
+  import io
+CLASSES:
+  PythonTool
+FUNCTIONS:
+  execute
+  name
+
+================================================================================
+FILE: backend\app\tools\register.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.calculator_tool import calculator_tool
+  from backend.app.tools.file_tool import file_tool
+  from backend.app.tools.git_tool import git_tool
+  from backend.app.tools.python_tool import python_tool
+  from backend.app.tools.shell_tool import shell_tool
+  from backend.app.tools.tool_manager import tool_manager
+  from backend.app.tools.web_tool import web_tool
+FUNCTIONS:
+  register_tools
+
+================================================================================
+FILE: backend\app\tools\shell_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+  import subprocess
+CLASSES:
+  ShellTool
+FUNCTIONS:
+  execute
+  name
+
+================================================================================
+FILE: backend\app\tools\system_tool.py
+================================================================================
+
+================================================================================
+FILE: backend\app\tools\tool_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_manager import tool_manager
+  from backend.app.tools.tool_result import ToolResult
+CLASSES:
+  ToolExecutor
+FUNCTIONS:
+  execute
+
+================================================================================
+FILE: backend\app\tools\tool_manager.py
+================================================================================
+CLASSES:
+  ToolManager
+FUNCTIONS:
+  __init__
+  clear
+  exists
+  get
+  list
+  register
+  unregister
+
+================================================================================
+FILE: backend\app\tools\tool_planner.py
+================================================================================
+IMPORTS:
+  import re
+CLASSES:
+  ToolPlanner
+FUNCTIONS:
+  plan
+
+================================================================================
+FILE: backend\app\tools\tool_result.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  ToolResult
+
+================================================================================
+FILE: backend\app\tools\tool_service.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+  from backend.app.intelligence.tool_call_planner import tool_call_planner
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_executor import tool_executor
+CLASSES:
+  ToolService
+FUNCTIONS:
+  execute
+  execute_tool
+
+================================================================================
+FILE: backend\app\tools\web_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.base_tool import BaseTool
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_result import ToolResult
+  import requests
+CLASSES:
+  WebTool
+FUNCTIONS:
+  execute
+  name
+
+================================================================================
+FILE: backend\app\workflow\node_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.prompt.prompt_builder import prompt_builder
+  from backend.app.tools.tool_service import tool_service
+  from backend.app.workflow.node_executors.register import register_node_executors
+  from backend.app.workflow.node_executors.registry import node_executor_registry
+CLASSES:
+  NodeExecutor
+FUNCTIONS:
+  build_prompt
+  execute
+  execute_node
+  execute_tools
+
+FILE: backend\app\workflow\node_executors\agent_executor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: backend\app\workflow\node_executors\base_executor.py
+================================================================================
+IMPORTS:
+  from abc import ABC, abstractmethod
+CLASSES:
+  BaseNodeExecutor
+FUNCTIONS:
+  execute
+  node_type
+
+================================================================================
+FILE: backend\app\workflow\node_executors\knowledge_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.knowledge_service import knowledge_service
+  from backend.app.workflow.node_executors.base_executor import BaseNodeExecutor
+CLASSES:
+  KnowledgeExecutor
+FUNCTIONS:
+  execute
+  node_type
+
+================================================================================
+FILE: backend\app\workflow\node_executors\memory_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.memory_engine import memory
+  from backend.app.workflow.node_executors.base_executor import BaseNodeExecutor
+  from copy import deepcopy
+CLASSES:
+  MemoryExecutor
+FUNCTIONS:
+  execute
+  node_type
+
+================================================================================
+FILE: backend\app\workflow\node_executors\register.py
+================================================================================
+IMPORTS:
+  from backend.app.workflow.node_executors.agent_executor import agent_executor
+  from backend.app.workflow.node_executors.knowledge_executor import knowledge_executor
+  from backend.app.workflow.node_executors.memory_executor import memory_executor
+  from backend.app.workflow.node_executors.registry import node_executor_registry
+  from backend.app.workflow.node_executors.tool_executor import tool_executor
+FUNCTIONS:
+  register_node_executors
+
+================================================================================
+FILE: backend\app\workflow\node_executors\registry.py
+================================================================================
+CLASSES:
+  NodeExecutorRegistry
+FUNCTIONS:
+  __init__
+  clear
+  exists
+  get
+  list
+  register
+
+================================================================================
+FILE: backend\app\workflow\node_executors\tool_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.tools.tool_service import tool_service
+  from backend.app.workflow.node_executors.base_executor import BaseNodeExecutor
+CLASSES:
+  ToolExecutor
+FUNCTIONS:
+  execute
+  node_type
+
+================================================================================
+FILE: backend\app\workflow\workflow.py
+================================================================================
+IMPORTS:
+  from backend.app.workflow.workflow_node import WorkflowNode
+CLASSES:
+  Workflow
+FUNCTIONS:
+  __init__
+  __iter__
+  __len__
+  add_node
+  get_node
+  roots
+
+================================================================================
+FILE: backend\app\workflow\workflow_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.workflow.workflow import Workflow
+  from backend.app.workflow.workflow_node import WorkflowNode
+CLASSES:
+  WorkflowBuilder
+FUNCTIONS:
+  build
+
+================================================================================
+FILE: backend\app\workflow\workflow_edge.py
+================================================================================
+
+================================================================================
+FILE: backend\app\workflow\workflow_engine.py
+================================================================================
+
+================================================================================
+FILE: backend\app\workflow\workflow_executor.py
+================================================================================
+IMPORTS:
+  from backend.app.events.event import Event
+  from backend.app.events.event_bus import event_bus
+  from backend.app.workflow.node_executor import node_executor
+CLASSES:
+  WorkflowExecutor
+FUNCTIONS:
+  execute
+
+================================================================================
+FILE: backend\app\workflow\workflow_node.py
+================================================================================
+IMPORTS:
+  from dataclasses import dataclass, field
+  from typing import Any
+CLASSES:
+  WorkflowNode
+
+================================================================================
+FILE: backend\app\workflow\workflow_runtime.py
+================================================================================
+IMPORTS:
+  from backend.app.workflow.workflow import Workflow
+  from backend.app.workflow.workflow_node import WorkflowNode
+CLASSES:
+  WorkflowRuntime
+FUNCTIONS:
+  __init__
+  done
+  fail
+  finish
+  ready
+  start
+
+================================================================================
+FILE: backend\main.py
+================================================================================
+IMPORTS:
+  from backend.app.api.chat_api import router
+  from backend.app.api.health_api import router
+  from backend.app.api.knowledge_api import router
+  from backend.app.api.memory_api import router
+  from backend.app.core.config import settings
+  from backend.app.core.kernel import kernel
+  from backend.app.core.registry import registry
+  from backend.app.providers.register import register_providers
+  from fastapi import FastAPI
+  from fastapi.middleware.cors import CORSMiddleware
+FUNCTIONS:
+  home
+
+================================================================================
+FILE: frontend\node_modules\flatted\python\flatted.py
+================================================================================
+IMPORTS:
+  import json
+CLASSES:
+  _Known
+  _String
+FUNCTIONS:
+  __init__
+  _array_keys
+  _index
+  _is_array
+  _is_object
+  _is_string
+  _object_keys
+  _relate
+  _resolver
+  _transform
+  _wrap
+  parse
+  resolver
+  stringify
+
+FILE: tests\conftest.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_agent_executor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_agent_manager.py
+================================================================================
+IMPORTS:
+  from backend.app.agents.agent_manager import agent_manager
+  from backend.app.core.kernel import kernel
+FUNCTIONS:
+  test_agent_exists
+  test_agent_get
+  test_agent_registration
+  test_agent_selection
+
+FILE: tests\test_agent_pipeline.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_ai_judge.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.providers.ai_judge import ai_judge
+  from backend.app.providers.provider_response import ProviderResponse
+FUNCTIONS:
+  test_ai_judge_accepts_task_type
+  test_ai_judge_empty_response
+  test_ai_judge_failed_provider
+  test_ai_judge_good_response
+
+FILE: tests\test_ai_judge_quality.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_ai_judge_rejection.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_audit.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_budget.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_controller.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_loop.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_loop_queue.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_runner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_supervisor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_task_producer.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_task_producer_experience.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_task_queue.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_autonomous_task_validator.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_calculator_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_executor import tool_executor
+FUNCTIONS:
+  test_calculator_addition
+  test_calculator_division
+  test_calculator_invalid_expression
+  test_calculator_multiplication
+
+FILE: tests\test_capability_probe.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_chat_api_evidence.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_coding_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_coding_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_confidence_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_confidence_engine_v2.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_confidence_engine_v2_contract.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_consensus.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_consensus_integration.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_consensus_synthesis.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_coordinator.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.orchestrator.coordinator import coordinator
+FUNCTIONS:
+  test_calculator_request
+  test_git_request
+  test_knowledge_request
+  test_memory_request
+  test_python_request
+  test_simple_request
+
+FILE: tests\test_cross_ai_comparison.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_debugger.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_disagreement_detector.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_evidence_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_evidence_result.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_evidence_verifier.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_executor_failure_isolation.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_executor_operational.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_executor_performance_integration.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_executor_timeout_isolation.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_experience_memory.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_git_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_executor import tool_executor
+FUNCTIONS:
+  test_git_branch
+  test_git_invalid_command
+  test_git_status
+
+FILE: tests\test_health_model_state.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_intelligence_rule_integration.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_iterative_repair.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_kernel.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+FUNCTIONS:
+  test_kernel_start
+
+================================================================================
+FILE: tests\test_knowledge.py
+================================================================================
+IMPORTS:
+  from backend.app.knowledge.embedding import embedding_engine
+  from backend.app.knowledge.search import semantic_search
+  from backend.app.knowledge.vector_store import vector_store
+FUNCTIONS:
+  test_embedding_dimension
+  test_search_distance
+  test_search_metadata
+  test_semantic_search
+  test_vector_store_not_empty
+
+FILE: tests\test_knowledge_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_learning_loop.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_memory.py
+================================================================================
+IMPORTS:
+  from backend.app.memory.memory_engine import memory
+FUNCTIONS:
+  test_conversation_memory
+  test_remember_and_recall
+  test_unknown_key
+  test_update_memory
+
+FILE: tests\test_memory_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_ollama_provider_contract.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_operational_state.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_patch_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_patch_planner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_patch_planner_experience.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_performance_recorder.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_planner_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_prompt_builder.py
+================================================================================
+IMPORTS:
+  from backend.app.intelligence.execution_plan import ExecutionPlan
+  from backend.app.orchestrator.execution_context import ExecutionContext
+  from backend.app.prompt.prompt_builder import prompt_builder
+FUNCTIONS:
+  create_context
+  test_prompt_contains_history
+  test_prompt_contains_knowledge
+  test_prompt_contains_system
+  test_prompt_contains_tool_results
+  test_prompt_contains_user_prompt
+
+FILE: tests\test_provider_health.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_provider_manager.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.providers.provider_manager import provider_manager
+FUNCTIONS:
+  test_provider_exists
+  test_provider_get
+  test_provider_registration
+
+FILE: tests\test_provider_manager_operational.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_provider_performance.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_provider_recovery.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_provider_selector_performance.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_python_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_executor import tool_executor
+FUNCTIONS:
+  test_python_exception
+  test_python_print
+  test_python_variable
+
+FILE: tests\test_real_autonomous_audit.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_autonomous_repair.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_autonomous_runner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_autonomous_supervisor.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_experience_assisted_repair.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_experience_request.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_iterative_repair.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_local_evaluation.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_local_providers.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_real_patch_planner.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_repair_automatic_experience.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_repair_experience_integration.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_repair_experience_retriever.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_research_agent.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_response_evaluator.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_response_evaluator_task_type.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_response_verifier.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_rule_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_runner_experience_context.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_self_improvement_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_shell_tool.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.tools.execution_context import ExecutionContext
+  from backend.app.tools.tool_executor import tool_executor
+  import os
+FUNCTIONS:
+  test_shell_directory_listing
+  test_shell_echo
+  test_shell_invalid_command
+
+FILE: tests\test_synthesis_engine.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+================================================================================
+FILE: tests\test_tool_manager.py
+================================================================================
+IMPORTS:
+  from backend.app.core.kernel import kernel
+  from backend.app.tools.tool_manager import tool_manager
+FUNCTIONS:
+  test_tool_exists
+  test_tool_get
+  test_tool_registration
+
+FILE: tests\test_tool_workflow_no_duplicate.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_tool_workflow_single_execution.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_workflow.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_workflow_execution_order.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_workflow_executor_order.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
+
+
+FILE: tests\test_workflow_modes.py
+PARSE_ERROR: invalid non-printable character U+FEFF (<unknown>, line 1)
